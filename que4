@@ -1,0 +1,97 @@
+import java.io.*;
+
+class ArrayStatistics
+{
+    public static void main(String args[]) throws IOException
+    {
+        BufferedReader br =
+            new BufferedReader(new InputStreamReader(System.in));
+
+        int arr[] = new int[10];
+
+        int max, min;
+        int even = 0, odd = 0;
+        int sum = 0;
+        int search;
+        boolean found = false;
+        double average;
+
+        // Input
+        System.out.println("Enter 10 integers:");
+
+        for (int i = 0; i < 10; i++)
+        {
+            arr[i] = Integer.parseInt(br.readLine());
+        }
+
+        // Initially assume first element is max and min
+        max = arr[0];
+        min = arr[0];
+
+        // Find max, min, sum, even and odd
+        for (int i = 0; i < 10; i++)
+        {
+            if (arr[i] > max)
+            {
+                max = arr[i];
+            }
+
+            if (arr[i] < min)
+            {
+                min = arr[i];
+            }
+
+            sum = sum + arr[i];
+
+            if (arr[i] % 2 == 0)
+            {
+                even++;
+            }
+            else
+            {
+                odd++;
+            }
+        }
+
+        average = sum / 10.0;
+
+        // Search
+        System.out.print("Enter number to search: ");
+        search = Integer.parseInt(br.readLine());
+
+        for (int i = 0; i < 10; i++)
+        {
+            if (arr[i] == search)
+            {
+                found = true;
+                break;
+            }
+        }
+
+        // Display results
+        System.out.println("\n----- ARRAY STATISTICS -----");
+
+        System.out.println("Maximum Element : " + max);
+        System.out.println("Minimum Element : " + min);
+        System.out.println("Average         : " + average);
+        System.out.println("Even Numbers    : " + even);
+        System.out.println("Odd Numbers     : " + odd);
+
+        if (found)
+        {
+            System.out.println(search + " is present in the array.");
+        }
+        else
+        {
+            System.out.println(search + " is not present in the array.");
+        }
+
+        // Reverse array
+        System.out.println("Array in Reverse Order:");
+
+        for (int i = 9; i >= 0; i--)
+        {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
