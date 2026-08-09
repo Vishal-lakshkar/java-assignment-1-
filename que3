@@ -1,0 +1,160 @@
+import java.io.*;
+
+class NumberAnalysis
+{
+    static boolean isPrime(int n)
+    {
+        if (n <= 1)
+        {
+            return false;
+        }
+
+        for (int i = 2; i < n; i++)
+        {
+            if (n % i == 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    static boolean isPalindrome(int n)
+    {
+        int original = n;
+        int reverse = 0;
+
+        while (n > 0)
+        {
+            int digit = n % 10;
+            reverse = reverse * 10 + digit;
+            n = n / 10;
+        }
+
+        return original == reverse;
+    }
+
+    static boolean isArmstrong(int n)
+    {
+        int original = n;
+        int sum = 0;
+
+        while (n > 0)
+        {
+            int digit = n % 10;
+            sum = sum + (digit * digit * digit);
+            n = n / 10;
+        }
+
+        return original == sum;
+    }
+
+    static int sumOfDigits(int n)
+    {
+        int sum = 0;
+
+        while (n > 0)
+        {
+            int digit = n % 10;
+            sum = sum + digit;
+            n = n / 10;
+        }
+
+        return sum;
+    }
+
+    static int reverseNumber(int n)
+    {
+        int reverse = 0;
+
+        while (n > 0)
+        {
+            int digit = n % 10;
+            reverse = reverse * 10 + digit;
+            n = n / 10;
+        }
+
+        return reverse;
+    }
+
+    public static void main(String args[]) throws IOException
+    {
+        BufferedReader br =
+            new BufferedReader(new InputStreamReader(System.in));
+
+        int number;
+        int choice;
+
+        System.out.print("Enter a number: ");
+        number = Integer.parseInt(br.readLine());
+
+        do
+        {
+            System.out.println("\n----- NUMBER ANALYSIS -----");
+            System.out.println("1. Check Prime");
+            System.out.println("2. Check Palindrome");
+            System.out.println("3. Check Armstrong");
+            System.out.println("4. Sum of Digits");
+            System.out.println("5. Reverse Number");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = Integer.parseInt(br.readLine());
+
+            switch (choice)
+            {
+                case 1:
+                    if (isPrime(number))
+                    {
+                        System.out.println(number + " is a Prime Number.");
+                    }
+                    else
+                    {
+                        System.out.println(number + " is not a Prime Number.");
+                    }
+                    break;
+
+                case 2:
+                    if (isPalindrome(number))
+                    {
+                        System.out.println(number + " is a Palindrome.");
+                    }
+                    else
+                    {
+                        System.out.println(number + " is not a Palindrome.");
+                    }
+                    break;
+
+                case 3:
+                    if (isArmstrong(number))
+                    {
+                        System.out.println(number + " is an Armstrong Number.");
+                    }
+                    else
+                    {
+                        System.out.println(number + " is not an Armstrong Number.");
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Sum of digits = "
+                                       + sumOfDigits(number));
+                    break;
+
+                case 5:
+                    System.out.println("Reverse = "
+                                       + reverseNumber(number));
+                    break;
+
+                case 6:
+                    System.out.println("Program Exited.");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice.");
+            }
+
+        } while (choice != 6);
+    }
+}
